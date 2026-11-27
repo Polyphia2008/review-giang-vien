@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi" class="light" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6366F1" />
+  <title>WusReview — Cổng Đánh Giá Giảng Viên & Diễn Đàn Học Thuật Sinh Viên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    !function(){try{
+      if(location.pathname === "/" || location.pathname === ""){
+        document.documentElement.classList.remove("dark");
+        document.documentElement.classList.add("light","is-landing-route");
+        document.documentElement.setAttribute("data-theme","light");
+        return;
+      }
+      const t = localStorage.getItem("wusrouter:theme");
+      let e = "light";
+      e = (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) ? "dark" : "light";
+      const a = document.documentElement;
+      a.classList.remove("light","dark","is-landing-route");
+      a.classList.add(e);
+      a.setAttribute("data-theme", e);
+    }catch(e){}}()
+  </script>
+  <style>
+    html.is-landing-route,html.is-landing-route #app,html.is-landing-route body{background-color:#fff!important;background:#fff!important;color-scheme:light!important}
+    html.is-landing-route #wusrouter-splash{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+    body,html{margin:0;padding:0;box-sizing:border-box}
+    #wusrouter-splash{position:fixed;inset:0;background-color:#fff;display:flex;align-items:center;justify-content:center;z-index:100000;width:100%;height:100dvh;pointer-events:none!important;transition:opacity .4s ease}
+    [data-theme=dark] #wusrouter-splash,html.dark #wusrouter-splash{background-color:#0a0a0a}
+    .ws-splash-logo-container{position:relative;display:flex;align-items:center;gap:10px;justify-content:center;overflow:hidden;padding:8px 16px}
+    .ws-splash-logo-container::after{content:'';position:absolute;top:0;left:0;width:50%;height:100%;background:linear-gradient(to right,rgba(255,255,255,0) 0,rgba(255,255,255,.7) 50%,rgba(255,255,255,0) 100%);transform:translateX(-150%) skewX(-25deg);animation:shimmerSweep 1.4s infinite;z-index:2;pointer-events:none}
+    @keyframes shimmerSweep{0%{transform:translateX(-150%) skewX(-25deg)}100%{transform:translateX(250%) skewX(-25deg)}}
+  </style>
+</head>
+<body class="WusTeam">
+  <div id="wusrouter-splash">
+    <div class="ws-splash-logo-container">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="10" fill="url(#ws_grad)"/>
+        <path d="M10.5 23.5L14.8 12.5L18 19.5L21.2 12.5L25.5 23.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="ws_grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6262FE"/>
+            <stop offset="1" stop-color="#381AC9"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span style="font-family:Inter,sans-serif;font-weight:700;font-size:19px;letter-spacing:-0.04em;color:#0f172a">WusReview</span>
+    </div>
+  </div>
+  <div id="app"></div>
+  <script type="module" src="/client/main.ts"></script>
+</body>
+</html>
